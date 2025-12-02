@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,5 +10,13 @@ authors = [{name = "BOARD"}]
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "fastmcp",
+  "mcp",
+  "xlwings",
+  "pandas",
 ]
+
+[project.scripts]
+matpac-mcp-server = "batpac_mcp.__main__:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
