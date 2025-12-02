@@ -47,3 +47,17 @@ from batpac_mcp import build_server
 server = build_server(batpac_file="/path/to/BatPaC.xlsm")
 server.run(transport="stdio")
 ```
+
+## Integration
+After installation you can use this in MCP clients with a format like this:
+```json
+{
+  "command": "batpac-mcp-server",
+  "args": [
+    "--transport",
+    "stdio",
+    "--batpac_file",
+    "path/to/your/version/of/BatPaC 5.0 2022-02-09.xlsm"
+  ]
+}
+```
