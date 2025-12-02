@@ -6,7 +6,7 @@ import typing
 
 import mcp.server.fastmcp
 
-from fastmcp_server import build_server
+from .fastmcp_server import build_server
 
 Transport = typing.Literal["stdio", "sse", "streamable-http"]
 
@@ -98,7 +98,6 @@ def _apply_settings(
 def main(argv: collections.abc.Sequence[str] | None = None) -> None:
     """Run the BatPaC MCP server with CLI-selected transport settings."""
     args = parse_args(argv)
-    args.batpac_file = "BatPaC 5.0 2022-02-09.xlsm"
     transport, mount_path, server = _apply_settings(args)
     server.run(transport=transport, mount_path=mount_path)
 

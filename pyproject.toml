@@ -16,7 +16,14 @@ dependencies = [
 ]
 
 [project.scripts]
-matpac-mcp-server = "batpac_mcp.__main__:main"
+batpac-mcp-server = "batpac_mcp.__main__:main"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.0.0",
+  "pytest>=8.0.0",
+  "pytest-asyncio"
+]

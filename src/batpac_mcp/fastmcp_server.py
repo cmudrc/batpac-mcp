@@ -6,7 +6,7 @@ from typing import Dict
 
 from mcp.server.fastmcp import FastMCP
 
-from batpac_mimo import evaluate_batpac_mimo
+from .batpac_mimo import evaluate_batpac_mimo
 
 
 def build_server(

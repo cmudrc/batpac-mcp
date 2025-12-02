@@ -28,7 +28,7 @@ import typing
 
 import xlwings
 
-from batpac_codegen2 import (
+from .batpac_codegen2 import (
     BatPaCInputs,
     _inputs_to_addrvals,
     _write_dashboard,
@@ -173,7 +173,7 @@ if __name__ == "__main__":
         140.0,  # x_bmax_um
     ]
 
-    batpac_file = "BatPaC 5.0 2022-02-09.xlsm"  # change to your file path
+    batpac_file = "../../BatPaC 5.0 2022-02-09.xlsm"  # change to your file path
 
     out = evaluate_batpac_mimo(example_x, batpac_file, visible=False)
     print("Outputs from BatPaC MIMO run:")
