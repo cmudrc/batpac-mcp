@@ -34,12 +34,13 @@ python -m batpac_mcp --transport streamable-http --port 8000 --streamable-http-p
 
 - Run with SSE:
 ```shell
-python -m batpac_mcp --transport sse --mount-path / --sse-path /sse --batpac_file /path/to/BatPaC.xlsm
+python -m batpac_mcp --transport sse --sse-path /sse --batpac_file /path/to/BatPaC.xlsm
 ```
 
 ## Programmatic usage (library)
 
-The package exposes `build_server` which creates a configured `mcp.server.fastmcp.FastMCP` instance with the BatPaC tools registered.
+The package exposes `build_server` which creates a configured
+`fastmcp.FastMCP` instance with the BatPaC tools registered.
 
 ```python
 from batpac_mcp import build_server

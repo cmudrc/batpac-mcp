@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Dict
-
-from mcp.server.fastmcp import FastMCP
+from fastmcp import FastMCP
 
 from .batpac_mimo import evaluate_batpac_mimo
 
 
 def build_server(
-    batpac_file: str,
+    batpac_file: str | None,
 ) -> FastMCP:
     """Construct a FastMCP server with all BatPaC tools registered."""
     server = FastMCP(name="batpac-mcp")
@@ -24,7 +22,7 @@ def build_server(
         x_r: int,
         x_bmax_um: float,
         visible: bool = False,
-    ) -> Dict[str, float]:
+    ) -> dict[str, float]:
         """Run a BatPaC MIMO evaluation for a single design point.
 
         Parameters
