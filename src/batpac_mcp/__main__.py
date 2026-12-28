@@ -4,7 +4,7 @@ import argparse
 import collections.abc
 import typing
 
-import mcp.server.fastmcp
+from fastmcp import FastMCP
 
 from .fastmcp_server import build_server
 
@@ -47,39 +47,24 @@ def parse_args(argv: collections.abc.Sequence[str] | None = None) -> argparse.Na
         help="Path for the streamable HTTP transport (default: /mcp).",
     )
     parser.add_argument(
-        "--mount-path",
-        default="/",
-        help="Starlette mount path for SSE transport (default: /).",
-    )
-    parser.add_argument(
         "--sse-path",
         default="/sse",
         help="Path for the SSE transport (default: /sse).",
-    )
-    parser.add_argument(
-        "--message-path",
-        default="/messages/",
-        help="Path for the message transport (default: /messages/).",
     )
     return parser.parse_args(argv)
 
 
 def _apply_settings(
     args: argparse.Namespace,
-) -> tuple[Transport, str | None, mcp.server.fastmcp.FastMCP]:
+) -> tuple[Transport, dict[str, object], FastMCP]:
     """Create and configure the FastMCP server for the requested transport.
 
-    Returns a tuple of the resolved transport identifier, the mount path (when
-    applicable), and the configured server instance ready to run.
+    Returns the resolved transport, keyword arguments for ``FastMCP.run``, and
+    the configured server instance ready to run.
     """
     server = build_server(
         batpac_file=args.batpac_file,
     )
-    server.settings.host = args.host
-    server.settings.port = args.port
-    server.settings.mount_path = args.mount_path
-    server.settings.sse_path = args.sse_path
-    server.settings.message_path = args.message_path
 
     raw_transport: str = args.transport
     if raw_transport not in TRANSPORT_CHOICES:
@@ -87,19 +72,23 @@ def _apply_settings(
         raise ValueError(msg)
     transport = typing.cast(Transport, raw_transport)
 
-    mount_path = args.mount_path if transport == "sse" else None
+    transport_kwargs: dict[str, object] = {}
+    if transport != "stdio":
+        transport_kwargs["host"] = args.host
+        transport_kwargs["port"] = args.port
+    if transport == "sse":
+        transport_kwargs["path"] = args.sse_path
+    elif transport == "streamable-http":
+        transport_kwargs["path"] = args.streamable_http_path
 
-    if transport == "streamable-http":
-        server.settings.streamable_http_path = args.streamable_http_path
-
-    return transport, mount_path, server
+    return transport, transport_kwargs, server
 
 
 def main(argv: collections.abc.Sequence[str] | None = None) -> None:
     """Run the BatPaC MCP server with CLI-selected transport settings."""
     args = parse_args(argv)
-    transport, mount_path, server = _apply_settings(args)
-    server.run(transport=transport, mount_path=mount_path)
+    transport, transport_kwargs, server = _apply_settings(args)
+    server.run(transport=transport, **transport_kwargs)
 
 
 if __name__ == "__main__":
